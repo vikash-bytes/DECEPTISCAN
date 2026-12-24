@@ -66,7 +66,7 @@ git status --short
 
 Run the checks under **Development** before opening a pull request. Include the problem, what changed and how you tested it. For changes made with a coding agent, you can share a short, reviewed summary in the pull request. Include the goal, commands and test results. Remove credentials, private prompts, local paths and personal data from logs or screenshots.
 
-## Release source and licensing
+## Build from release source
 
 Use a verified commit SHA or an existing release tag to create a source archive:
 
@@ -74,7 +74,22 @@ Use a verified commit SHA or an existing release tag to create a source archive:
 git archive --format=zip --output=project-source.zip HEAD
 ```
 
-You can replace `HEAD` with the release tag you verified. Extract the archive and follow **Getting started** or build the container. The release artifact described here is a source archive; the application runs with its documented runtime. Check the repository for a license before redistributing the code or derivatives.
+Replace `HEAD` with an existing release tag or the verified commit you intend to build. Extract the archive and run the build commands from its root.
+
+Build the native executable on your target OS using Node.js 22.12+ and Deno 2.9.10:
+
+```sh
+npm ci
+npm run build
+npm prune --omit=dev
+deno compile --node-modules-dir=manual --no-lock --allow-net=127.0.0.1:3001 --allow-read --allow-env --include dist --output deceptiscan server.js
+```
+
+Run `./deceptiscan` on Linux/macOS or `.\deceptiscan.exe` on Windows. Open `http://127.0.0.1:3001`. The executable embeds the frontend and its Node-compatible runtime. The build grants filesystem read and environment access for Express and its dependencies.
+
+## License
+
+This project's source is licensed under [Apache License 2.0](LICENSE). Bundled dependencies have their own licenses and notices.
 
 ## Supply-chain hardening
 
