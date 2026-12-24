@@ -18,4 +18,4 @@ app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   res.status(error.status || 500).json({error: 'Could not read the submitted data.'});
 });
-app.listen(Number(process.env.PORT || 3001), '127.0.0.1');
+app.listen(Number(process.env.PORT || 3001), process.env.HOST || '127.0.0.1');
