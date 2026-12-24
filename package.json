@@ -1,0 +1,1 @@
+{"name":"deceptiscan","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","start":"node server.js","test":"node --test"},"dependencies":{"express":"^5.1.0","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"vite":"^7.0.0","@vitejs/plugin-react":"^5.0.0"}}
