@@ -4,6 +4,10 @@ Paste checkout text into a React form and use the evidence cards to review urgen
 
 [Project article](https://www.linkedin.com/pulse/deceptiscan-how-machine-learning-can-flag-dark-patterns-vikash-kumar-tw7gc/) · [Workflow diagram](workflow.png)
 
+## Demo
+
+![DeceptiScan sample checkout text with urgency and recurring charge signals](deceptiscan-demo.jpg)
+
 ## Getting started
 
 ```sh
